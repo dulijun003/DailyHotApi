@@ -27,3 +27,6 @@ package-lock.json
 # Sentry Config File
 .env.sentry-build-plugin
 .nvmrc
+
+# 企业微信机器人会话数据
+/data

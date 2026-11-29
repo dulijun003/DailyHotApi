@@ -15,6 +15,22 @@ export type Config = {
   REDIS_HOST: string;
   REDIS_PORT: number;
   REDIS_PASSWORD: string;
+  // 企业微信机器人
+  WECOM_CORP_ID: string;
+  WECOM_CORP_SECRET: string;
+  WECOM_KF_SECRET: string;
+  WECOM_AGENT_ID: string;
+  WECOM_TOKEN: string;
+  WECOM_AES_KEY: string;
+  WECOM_ADMIN_USER: string;
+  WECOM_API_BASE: string;
+  WECOM_AI_MODEL: string;
+  WECOM_MAX_HISTORY: number;
+  WECOM_MANUAL_TIMEOUT: number;
+  WECOM_MESSAGE_EXPIRE: number;
+  WECOM_BLOCK_WORDS: string[];
+  WECOM_PROMPT_DIR: string;
+  WECOM_DATA_DIR: string;
 };
 
 // 验证并提取环境变量
@@ -51,4 +67,22 @@ export const config: Config = {
   REDIS_HOST: getEnvVariable("REDIS_HOST") || "127.0.0.1",
   REDIS_PORT: getNumericEnvVariable("REDIS_PORT", 6379),
   REDIS_PASSWORD: getEnvVariable("REDIS_PASSWORD") || "",
+  WECOM_CORP_ID: getEnvVariable("WECOM_CORP_ID") || "",
+  WECOM_CORP_SECRET: getEnvVariable("WECOM_CORP_SECRET") || "",
+  WECOM_KF_SECRET: getEnvVariable("WECOM_KF_SECRET") || "",
+  WECOM_AGENT_ID: getEnvVariable("WECOM_AGENT_ID") || "",
+  WECOM_TOKEN: getEnvVariable("WECOM_TOKEN") || "",
+  WECOM_AES_KEY: getEnvVariable("WECOM_AES_KEY") || "",
+  WECOM_ADMIN_USER: getEnvVariable("WECOM_ADMIN_USER") || "",
+  WECOM_API_BASE: getEnvVariable("WECOM_API_BASE") || "https://qyapi.weixin.qq.com",
+  WECOM_AI_MODEL: getEnvVariable("WECOM_AI_MODEL") || "claude-opus-5-5",
+  WECOM_MAX_HISTORY: getNumericEnvVariable("WECOM_MAX_HISTORY", 20),
+  WECOM_MANUAL_TIMEOUT: getNumericEnvVariable("WECOM_MANUAL_TIMEOUT", 3600),
+  WECOM_MESSAGE_EXPIRE: getNumericEnvVariable("WECOM_MESSAGE_EXPIRE", 300),
+  WECOM_BLOCK_WORDS: (getEnvVariable("WECOM_BLOCK_WORDS") || "")
+    .split(",")
+    .map((w) => w.trim())
+    .filter(Boolean),
+  WECOM_PROMPT_DIR: getEnvVariable("WECOM_PROMPT_DIR") || "./prompts",
+  WECOM_DATA_DIR: getEnvVariable("WECOM_DATA_DIR") || "./data",
 };

@@ -34,6 +34,9 @@ RUN adduser --system --uid 114514 hono
 RUN mkdir -p /app/logs && chown -R hono:nodejs /app/logs
 RUN ln -s /app/logs /logs
 
+# 创建企业微信机器人数据目录
+RUN mkdir -p /app/data && chown -R hono:nodejs /app/data
+
 # 复制文件
 COPY --from=builder --chown=hono:nodejs /app/node_modules /app/node_modules
 COPY --from=builder --chown=hono:nodejs /app/dist /app/dist
