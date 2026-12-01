@@ -167,6 +167,27 @@ npm run build
 npm run start
 ```
 
+### 企业微信推送
+
+支持将榜单以 markdown 消息推送至企业微信，可使用 **群机器人** 或 **自建应用**（ 两者可同时配置 ），在 `.env` 中填写：
+
+| 变量                                                     | 说明                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------- |
+| `PUSH_TOKEN`                                             | 推送接口密钥，留空则不开放 `/push/wecom` 接口           |
+| `WECOM_WEBHOOK_KEY`                                      | 群机器人 Webhook 地址中的 `key`                         |
+| `WECOM_CORP_ID` / `WECOM_CORP_SECRET` / `WECOM_AGENT_ID` | 自建应用的企业 ID、应用 Secret 与 AgentId               |
+| `WECOM_TO_USER`                                          | 自建应用的接收成员，多个以 `\|` 分隔，默认 `@all`       |
+| `WECOM_PUSH_SOURCES` / `WECOM_PUSH_TIMES`                | 定时推送的榜单与时间，如 `weibo,zhihu` 与 `09:00,18:00` |
+| `WECOM_PUSH_LIMIT`                                       | 每个榜单推送条数，默认 `10`                             |
+
+手动触发推送：
+
+```bash
+curl "http://localhost:6688/push/wecom?token=你的PUSH_TOKEN&source=weibo,zhihu&limit=10"
+```
+
+> 自建应用需在企业微信后台配置「企业可信 IP」；定时推送时间为服务器本地时间，仅在常驻进程（ 非 Serverless ）下生效
+
 ### pm2 部署
 
 ```bash

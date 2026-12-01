@@ -2,6 +2,7 @@ import { fileURLToPath } from "url";
 import { config } from "./config.js";
 import { Hono } from "hono";
 import getRSS from "./utils/getRSS.js";
+import { pushSource, wecomEnabled } from "./utils/wecom.js";
 import path from "path";
 import fs from "fs";
 
@@ -112,5 +113,42 @@ app.get("/all", (c) =>
     200,
   ),
 );
+
+// 推送榜单至企业微信
+app.on(["GET", "POST"], "/push/wecom", async (c) => {
+  // 未设置 PUSH_TOKEN 时不开放该接口
+  if (!config.PUSH_TOKEN) {
+    return c.json({ code: 403, message: "Push is disabled, PUSH_TOKEN is not set" }, 403);
+  }
+  if (c.req.query("token") !== config.PUSH_TOKEN) {
+    return c.json({ code: 401, message: "Invalid token" }, 401);
+  }
+  if (!wecomEnabled()) {
+    return c.json({ code: 500, message: "WeCom is not configured" }, 500);
+  }
+  const sources = (c.req.query("source") || config.WECOM_PUSH_SOURCES)
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!sources.length) {
+    return c.json({ code: 400, message: "Missing source" }, 400);
+  }
+  const unknown = sources.filter((s) => !allRoutePath.includes(s) || excludeRoutes.includes(s));
+  if (unknown.length) {
+    return c.json({ code: 400, message: `Unknown source: ${unknown.join(", ")}` }, 400);
+  }
+  const limit = parseInt(c.req.query("limit") || "", 10) || config.WECOM_PUSH_LIMIT;
+  const data = [];
+  for (const source of sources) {
+    try {
+      data.push(await pushSource(source, limit, c));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      data.push({ source, results: [], message });
+    }
+  }
+  const success = data.every((d) => d.results.length && d.results.every((r) => r.success));
+  return c.json({ code: success ? 200 : 500, data }, success ? 200 : 500);
+});
 
 export default app;

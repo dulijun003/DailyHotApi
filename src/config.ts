@@ -15,6 +15,16 @@ export type Config = {
   REDIS_HOST: string;
   REDIS_PORT: number;
   REDIS_PASSWORD: string;
+  PUSH_TOKEN: string;
+  WECOM_API_BASE: string;
+  WECOM_WEBHOOK_KEY: string;
+  WECOM_CORP_ID: string;
+  WECOM_CORP_SECRET: string;
+  WECOM_AGENT_ID: string;
+  WECOM_TO_USER: string;
+  WECOM_PUSH_SOURCES: string;
+  WECOM_PUSH_TIMES: string;
+  WECOM_PUSH_LIMIT: number;
 };
 
 // 验证并提取环境变量
@@ -51,4 +61,14 @@ export const config: Config = {
   REDIS_HOST: getEnvVariable("REDIS_HOST") || "127.0.0.1",
   REDIS_PORT: getNumericEnvVariable("REDIS_PORT", 6379),
   REDIS_PASSWORD: getEnvVariable("REDIS_PASSWORD") || "",
+  PUSH_TOKEN: getEnvVariable("PUSH_TOKEN") || "",
+  WECOM_API_BASE: getEnvVariable("WECOM_API_BASE") || "https://qyapi.weixin.qq.com",
+  WECOM_WEBHOOK_KEY: getEnvVariable("WECOM_WEBHOOK_KEY") || "",
+  WECOM_CORP_ID: getEnvVariable("WECOM_CORP_ID") || "",
+  WECOM_CORP_SECRET: getEnvVariable("WECOM_CORP_SECRET") || "",
+  WECOM_AGENT_ID: getEnvVariable("WECOM_AGENT_ID") || "",
+  WECOM_TO_USER: getEnvVariable("WECOM_TO_USER") || "@all",
+  WECOM_PUSH_SOURCES: getEnvVariable("WECOM_PUSH_SOURCES") || "",
+  WECOM_PUSH_TIMES: getEnvVariable("WECOM_PUSH_TIMES") || "",
+  WECOM_PUSH_LIMIT: getNumericEnvVariable("WECOM_PUSH_LIMIT", 10),
 };
